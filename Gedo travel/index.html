@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gedo Travel Agency | Hoyga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #004aad; --secondary: #febd17; --light: #f4f7fe; --dark: #0b132b; --success: #28a745; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--light); color: #333; scroll-behavior: smooth; padding-top: 100px; } /* Waxaan ka dhignay 100px si uu header-ka cusub u dhaafo */
+        
+        /* 1. Header-ka oo la sifeeyay dhererkiisa */
+        header { 
+            background: var(--primary); 
+            padding: 10px 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: fixed; 
+            width: 100%; 
+            height: 100px; /* Dherer go'an oo loogu talagalay header-ka */
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+        }
+        .logo { font-size: 24px; font-weight: 800; color: white; text-transform: uppercase; }
+        .logo span { color: var(--secondary); }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+        nav ul li a:hover, nav ul li a.active { color: var(--secondary); }
+        
+        main { min-height: 70vh; padding: 40px 8%; }
+
+        /* 2. Qaybta Hero-ga iyo Logada Weyn ee dhexda ku jirta */
+        .hero {
+            height: 60vh;
+            background-color: #333; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+        
+        /* Kani wuxuu xallinayaa logadii weynaatay */
+        .hero img {
+            max-height: 80%; /* Logadu kama weynaan karto 80% dhererka hero-ga */
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* 3. CSS-ka Qaybta Muuqaalka Diyaaradda (Maxay Nagu Doortaan) */
+        .why-choose-us {
+            padding: 60px 20px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+        }
+
+        .video-container {
+            position: relative;
+            width: 80%;
+            height: 400px; /* Waxaan ka dhignay 400px si qoraalku u dhex fariisto gudihiisa */
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .choose-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .choose-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(11, 19, 43, 0.8); /* Wuxuu noqday mid mugdi ah si qoraalku u muuqdo */
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 600px;
+            color: white;
+            border-top: 4px solid red;
+            box-shadow: rgba(0, 0, 0, 0.3) 0px 7px 29px 0px;
+        }
+
+        .choose-content h2 {
+            font-size: 2.5rem;
+            color: gold;
+            margin-bottom: 15px;
+            text-shadow: #333 2px 2px 4px;
+        }
+
+        .choose-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: aliceblue;
+        }
+
+        h2.section-title { text-align: center; color: var(--primary); margin-bottom: 30px; font-size: 2rem; }
+        .reviews { padding: 40px 0; background: #eef2f7; text-align: center; border-radius: 15px; margin-top: 40px; }
+        .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px; }
+        .rev-card { background: white; padding: 30px; border-radius: 15px; border-bottom: 4px solid var(--secondary); }
+        .stars { color: var(--secondary); margin-bottom: 10px; }
+        footer { background: var(--dark); color: white; padding: 30px; text-align: center; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Gedo<span>Travel</span></div>
+        <nav>
+            <ul>
+                <li><a href="./index.html" class="active">Hoyga</a></li>
+                <li><a href="./gallery.html">Magaalooyinka</a></li>
+                <li><a href="./booking.html">Ballansashada</a></li>
+                <li><a href="./help.html">Caawinaad</a></li>
+                <li><a href="./about.html">Nagu Saabsan</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Qaybta Hero oo nadiif ah logaduna ku dhex jirto -->
+    <section class="hero">
+        <img src="logo.png" alt="gedo travel">
+    </section>
+
+    <!-- Qaybta Muuqaalka Diyaaradda (Choose Content-ka wuxuu soo galay gudaha Video Container-ka) -->
+    <section class="why-choose-us">
+        <div class="video-container">
+            <!-- Waxaan ku darnay autoplay loop muted playsinline si uu iskiis u dhaqdhaqaaqo -->
+            <video autoplay loop muted playsinline src="https://media.istockphoto.com/id/1097678304/video/airliner-takeoff-slo-mo-4k.mp4?s=mp4-480x480-is&k=20&c=iscmVw-b5msa55ZPuPpu8pHe03XAv3oR5yKmTsiAsKs=" class="choose-video">
+                Browser-kaagu ma taageero muuqaalkan.
+            </video>
+            
+            
+        </div>
+    </section>
+
+    <main>
+        <h2 class="section-title">Maxay Macaamiishu Nagu Doortaan?</h2>
+        <section class="reviews">
+            <div class="rev-grid">
+                <div class="rev-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Adeeg aad u degdeg badan, si fudud ayaan ticket-kayga ku helay."</p>
+                    <strong>- Abdulahi Waberi</strong>
+                </div>
+                <div class="rev-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"Nidaamka lacag bixinta online-ka ah waa mid aad u ammaan badan."</p>
+                    <strong>- Abdi rashid dolow</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2026 Gedo Travel Agency. Xuquuqda oo dhan waa dhowrantahay.</p></footer>
+
+</body>
+</html>
